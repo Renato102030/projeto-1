@@ -1,0 +1,11 @@
+<div class="calculadora-frete-page">
+  <h2>Calculadora de Frete</h2>
+  <form (ngSubmit)="calcularFrete()" class="frete-form">
+    <label for="cep">Digite seu CEP:</label>
+    <input type="text" id="cep" [(ngModel)]="cep" name="cep" maxlength="8" required placeholder="Ex: 01001000">
+    <button type="submit" class="btn-calcular">Calcular</button>
+  </form>
+  <div class="resultado-frete" *ngIf="resultado">
+    {{ resultado }}
+  </div>
+</div>

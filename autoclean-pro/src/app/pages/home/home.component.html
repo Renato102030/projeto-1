@@ -1,0 +1,91 @@
+<div class="home-page">
+  <app-carousel></app-carousel>
+
+  <section class="products-section">
+    <div class="section-header">
+      <h2>Nossos Produtos</h2>
+      <p class="subtitle">Produtos premium para detalhamento automotivo profissional</p>
+    </div>
+
+    <div class="category-filter">
+      <button 
+        [class.active]="selectedCategory === 'all'" 
+        (click)="onCategoryChange('all')">
+        Todos
+      </button>
+      <button 
+        [class.active]="selectedCategory === 'lavagem'" 
+        (click)="onCategoryChange('lavagem')">
+        Lavagem
+      </button>
+      <button 
+        [class.active]="selectedCategory === 'acabamento'" 
+        (click)="onCategoryChange('acabamento')">
+        Acabamento
+      </button>
+      <button 
+        [class.active]="selectedCategory === 'interior'" 
+        (click)="onCategoryChange('interior')">
+        Interior
+      </button>
+      <button 
+        [class.active]="selectedCategory === 'acessorios'" 
+        (click)="onCategoryChange('acessorios')">
+        Acessórios
+      </button>
+    </div>
+
+    <div class="products-grid">
+      <app-product-card 
+        *ngFor="let product of filteredProducts" 
+        [product]="product"
+        (addToCart)="onAddToCart($event)">
+      </app-product-card>
+    </div>
+
+    <div *ngIf="filteredProducts.length === 0" class="no-products">
+      <p>Nenhum produto encontrado nesta categoria.</p>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3>Qualidade Garantida</h3>
+        <p>Produtos testados e aprovados por profissionais</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <h3>Entrega Rápida</h3>
+        <p>Receba seus produtos com segurança e agilidade</p>
+        <button class="btn-frete-calc" routerLink="/calculadora-frete" style="margin-top:1rem;background:#0077B6;color:#fff;padding:0.5rem 1.5rem;border:none;border-radius:4px;font-weight:600;cursor:pointer;transition:all 0.3s;">
+          Calcular Frete
+        </button>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <h3>Suporte Especializado</h3>
+        <p>Equipe pronta para ajudar você</p>
+      </div>
+    </div>
+  </section>
+</div>

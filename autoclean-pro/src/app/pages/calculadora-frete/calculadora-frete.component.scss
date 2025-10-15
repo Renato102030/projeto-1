@@ -1,0 +1,44 @@
+.calculadora-frete-page {
+  max-width: 400px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.frete-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+input[type="text"] {
+  padding: 0.75rem;
+  border: 1px solid #B0B0B0;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.btn-calcular {
+  background: #0077B6;
+  color: #fff;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-calcular:hover {
+  background: #005a8d;
+}
+
+.resultado-frete {
+  font-size: 1.1rem;
+  color: #0077B6;
+  margin-top: 1rem;
+}

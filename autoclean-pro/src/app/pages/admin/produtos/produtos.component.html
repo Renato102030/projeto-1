@@ -1,0 +1,114 @@
+<div class="produtos-admin">
+  <div class="page-header">
+    <h3>Gerenciar Produtos</h3>
+    <button (click)="openAddForm()" class="btn-add">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      Adicionar Produto
+    </button>
+  </div>
+
+  <div *ngIf="showForm" class="product-form-overlay" (click)="closeForm()">
+    <div class="product-form" (click)="$event.stopPropagation()">
+      <div class="form-header">
+        <h4>{{ isEditing ? 'Editar Produto' : 'Novo Produto' }}</h4>
+        <button (click)="closeForm()" class="btn-close">×</button>
+      </div>
+
+      <form (ngSubmit)="saveProduct()">
+        <div class="form-group">
+          <label for="name">Nome do Produto *</label>
+          <input type="text" id="name" [(ngModel)]="editingProduct.name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Descrição *</label>
+          <textarea id="description" [(ngModel)]="editingProduct.description" name="description" rows="3" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Preço (R$) *</label>
+            <input type="number" id="price" [(ngModel)]="editingProduct.price" name="price" step="0.01" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Categoria *</label>
+            <select id="category" [(ngModel)]="editingProduct.category" name="category" required>
+              <option *ngFor="let cat of categories" [value]="cat.value">{{ cat.label }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">URL da Imagem *</label>
+          <input type="url" id="image" [(ngModel)]="editingProduct.image" name="image" required>
+          <small>Cole a URL de uma imagem (ex: https://exemplo.com/imagem.jpg)</small>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="inStock" [(ngModel)]="editingProduct.inStock" name="inStock">
+          <label for="inStock">Produto em estoque</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" (click)="closeForm()" class="btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-save">{{ isEditing ? 'Atualizar' : 'Adicionar' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="products-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Imagem</th>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Preço</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>
+            <img [src]="product.image" [alt]="product.name" class="product-thumb">
+          </td>
+          <td>
+            <strong>{{ product.name }}</strong>
+            <p class="product-desc">{{ product.description }}</p>
+          </td>
+          <td>{{ getCategoryLabel(product.category) }}</td>
+          <td class="price">R$ {{ product.price.toFixed(2) }}</td>
+          <td>
+            <span class="status" [class.in-stock]="product.inStock" [class.out-stock]="!product.inStock">
+              {{ product.inStock ? 'Em Estoque' : 'Esgotado' }}
+            </span>
+          </td>
+          <td class="actions">
+            <button (click)="openEditForm(product)" class="btn-edit" title="Editar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
+            <button (click)="deleteProduct(product.id)" class="btn-delete" title="Excluir">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="products.length === 0" class="no-data">
+      <p>Nenhum produto cadastrado</p>
+    </div>
+  </div>
+</div>

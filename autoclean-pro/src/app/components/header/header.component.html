@@ -1,0 +1,48 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo" routerLink="/home">
+      <div class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L8 10L16 18L24 10L16 2Z" fill="currentColor" opacity="0.8"/>
+          <path d="M16 18C16 18 8 22 8 26C8 28.2091 11.5817 30 16 30C20.4183 30 24 28.2091 24 26C24 22 16 18 16 18Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-main">AutoClean</span>
+        <span class="logo-pro">Pro</span>
+      </div>
+    </div>
+
+    <nav class="nav-desktop">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+  <a *ngIf="isAdmin" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a *ngIf="isAdmin" routerLink="/admin" routerLinkActive="active">Admin</a>
+      <a routerLink="/carrinho" routerLinkActive="active" class="cart-link">
+        Carrinho
+        <span *ngIf="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <button *ngIf="!isLoggedIn" routerLink="/login" class="btn-login">Login</button>
+      <button *ngIf="isLoggedIn" (click)="logout()" class="btn-logout">Logout</button>
+      <button class="menu-toggle" (click)="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-mobile" [class.open]="isMenuOpen">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleMenu()">Home</a>
+  <a *ngIf="isAdmin" routerLink="/dashboard" routerLinkActive="active" (click)="toggleMenu()">Dashboard</a>
+    <a *ngIf="isAdmin" routerLink="/admin" routerLinkActive="active" (click)="toggleMenu()">Admin</a>
+    <a routerLink="/carrinho" routerLinkActive="active" (click)="toggleMenu()">
+      Carrinho
+      <span *ngIf="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+    </a>
+    <a *ngIf="!isLoggedIn" routerLink="/login" (click)="toggleMenu()">Login</a>
+    <a *ngIf="isLoggedIn" (click)="logout(); toggleMenu()" class="logout-link">Logout</a>
+  </nav>
+</header>

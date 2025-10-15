@@ -1,0 +1,66 @@
+<div class="dashboard-page">
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <h2>Meu Dashboard</h2>
+      <p>Bem-vindo, <strong>{{ currentUser?.name || currentUser?.email }}</strong>!</p>
+    </div>
+
+    <div class="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <polyline points="17 11 19 13 23 9"></polyline>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Conta Ativa</h3>
+          <p>{{ currentUser?.role === 'admin' ? 'Administrador' : 'Usuário' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-chart">
+      <h3>Vendas por dia (últimos 7 dias)</h3>
+      <div style="margin-bottom:0.5rem;">
+        <button class="btn-demo" (click)="populateDemoSales()">Popular vendas demo</button>
+      </div>
+      <div class="chart-wrapper" *ngIf="vendasUltimos7Dias.length">
+        <svg viewBox="0 0 700 220" preserveAspectRatio="none">
+          <!-- Y axis labels (3 ticks) -->
+          <g class="y-labels">
+            <text x="10" y="30" font-size="11">R$ {{ formatCurrency(getMaxVenda()) }}</text>
+            <text x="10" y="120" font-size="11">R$ {{ formatCurrency(getMaxVenda() / 2) }}</text>
+            <text x="10" y="200" font-size="11">R$ 0</text>
+          </g>
+
+          <!-- bars -->
+          <g *ngFor="let item of vendasUltimos7Dias; let i = index">
+            <rect
+              class="bar"
+              [attr.x]="(i * 90) + 60"
+              [attr.y]="200 - (item.total / getMaxVenda() * 140) - 20"
+              [attr.width]="50"
+              [attr.height]="(item.total / getMaxVenda() * 140)"
+              fill="#0077B6"
+              (mouseenter)="showTooltip($event, item)"
+              (mouseleave)="hideTooltip()">
+            </rect>
+            <text
+              [attr.x]="(i * 90) + 85"
+              y="210"
+              text-anchor="middle"
+              font-size="12">{{ item.date.slice(5) }}</text>
+          </g>
+
+          <!-- tooltip group -->
+          <g *ngIf="tooltipVisible" class="tooltip-group">
+            <rect [attr.x]="tooltipX" [attr.y]="tooltipY" width="120" height="40" rx="6" fill="#1A1A1A" opacity="0.9"></rect>
+            <text [attr.x]="tooltipX + 10" [attr.y]="tooltipY + 20" fill="#fff" font-size="12">{{ tooltipText }}</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>

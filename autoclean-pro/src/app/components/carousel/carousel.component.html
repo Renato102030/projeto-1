@@ -1,0 +1,35 @@
+<div class="carousel" (mouseenter)="stopAutoPlay()" (mouseleave)="startAutoPlay()">
+  <div class="carousel-inner">
+    <div *ngFor="let slide of slides; let i = index" 
+         class="carousel-slide"
+         [class.active]="i === currentSlide">
+      <div class="slide-image" [style.background-image]="'url(' + slide.image + ')'"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <h2 class="slide-title">{{ slide.title }}</h2>
+        <p class="slide-description">{{ slide.description }}</p>
+        <a [routerLink]="slide.buttonLink" class="slide-button">{{ slide.buttonText }}</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control prev" (click)="prevSlide()" aria-label="Anterior">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <button class="carousel-control next" (click)="nextSlide()" aria-label="Próximo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+
+  <div class="carousel-indicators">
+    <button *ngFor="let slide of slides; let i = index"
+            [class.active]="i === currentSlide"
+            (click)="goToSlide(i)"
+            [attr.aria-label]="'Ir para slide ' + (i + 1)">
+    </button>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="usuarios-admin">
+  <div class="page-header">
+    <h3>Gerenciar Usuários</h3>
+    <p class="subtitle">Total de usuários cadastrados: {{ users.length }}</p>
+  </div>
+
+  <div class="users-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Papel</th>
+          <th>Data de Cadastro</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users" [class.current-user]="user.id === currentUserId">
+          <td>
+            <strong>{{ user.name || 'Não informado' }}</strong>
+            <span *ngIf="user.id === currentUserId" class="badge-you">Você</span>
+          </td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="role-badge" [ngClass]="getRoleClass(user.role)">
+              {{ getRoleLabel(user.role) }}
+            </span>
+          </td>
+          <td>{{ user.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td class="actions">
+            <button 
+              (click)="toggleAdminRole(user)" 
+              class="btn-toggle-role"
+              [disabled]="user.id === currentUserId"
+              [title]="user.role === 'admin' ? 'Remover Admin' : 'Promover a Admin'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+              {{ user.role === 'admin' ? 'Remover Admin' : 'Tornar Admin' }}
+            </button>
+            <button 
+              (click)="deleteUser(user)" 
+              class="btn-delete"
+              [disabled]="user.id === currentUserId"
+              title="Excluir Usuário">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="users.length === 0" class="no-data">
+      <p>Nenhum usuário cadastrado</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    <div>
+      <h4>Informações Importantes</h4>
+      <ul>
+        <li>Você não pode alterar seu próprio papel ou excluir sua conta</li>
+        <li>Administradores têm acesso total ao painel administrativo</li>
+        <li>Usuários comuns podem apenas visualizar seus próprios pedidos</li>
+      </ul>
+    </div>
+  </div>
+</div>

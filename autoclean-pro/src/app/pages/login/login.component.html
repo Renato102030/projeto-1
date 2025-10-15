@@ -1,0 +1,81 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo">
+          <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 2L8 10L16 18L24 10L16 2Z" fill="currentColor" opacity="0.8"/>
+            <path d="M16 18C16 18 8 22 8 26C8 28.2091 11.5817 30 16 30C20.4183 30 24 28.2091 24 26C24 22 16 18 16 18Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h2>{{ isRegisterMode ? 'Criar Conta' : 'Bem-vindo' }}</h2>
+        <p>{{ isRegisterMode ? 'Cadastre-se na AutoClean Pro' : 'Faça login na AutoClean Pro' }}</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="login-form">
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <div *ngIf="isRegisterMode" class="form-group">
+          <label for="name">Nome Completo</label>
+          <input 
+            type="text" 
+            id="name" 
+            [(ngModel)]="name" 
+            name="name"
+            placeholder="Seu nome completo"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            [(ngModel)]="email" 
+            name="email"
+            placeholder="seu@email.com"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input 
+            type="password" 
+            id="password" 
+            [(ngModel)]="password" 
+            name="password"
+            placeholder="••••••••"
+            required>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input 
+            type="checkbox" 
+            id="terms" 
+            [(ngModel)]="acceptedTerms" 
+            name="terms"
+            required>
+          <label for="terms">
+            Aceito os <a routerLink="/termos" target="_blank">Termos de Uso e a Política de Privacidade</a>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          {{ isRegisterMode ? 'Cadastrar' : 'Entrar' }}
+        </button>
+
+        <div class="form-footer">
+          <p>
+            {{ isRegisterMode ? 'Já tem uma conta?' : 'Não tem uma conta?' }}
+            <a (click)="toggleMode()" class="toggle-link">
+              {{ isRegisterMode ? 'Fazer login' : 'Cadastre-se' }}
+            </a>
+          </p>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
